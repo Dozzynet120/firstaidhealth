@@ -1,0 +1,193 @@
+/* ==========================================================================
+   Firstaidhealth — Design tokens
+   Palette is intentionally restricted to the white → light-green → deep-green
+   family requested for the brand. No colors outside this family are used
+   anywhere in the app (status/error states are handled with weight & icons,
+   not new hues).
+   ========================================================================== */
+
+:root {
+  /* Color */
+  --white: #ffffff;
+  --mist: #f4faf5;      /* page background, near-white green tint */
+  --pale: #dcf1de;      /* light green — primary surface accent */
+  --pale-2: #c3e8c8;    /* slightly deeper pale, for hover/borders */
+  --leaf: #7fc98a;      /* mid green — borders, secondary accents */
+  --pulse: #2f9e52;     /* action green — buttons, links, focus */
+  --pulse-dark: #24803f;/* pressed/hover state for action green */
+  --forest: #163c24;    /* deep green — headings, footer, body text */
+  --forest-70: rgba(22, 60, 36, 0.7);
+  --forest-45: rgba(22, 60, 36, 0.45);
+
+  /* Type */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'SFMono-Regular', Menlo, monospace;
+
+  /* Layout */
+  --max-width: 1180px;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+  --shadow-card: 0 1px 2px rgba(22, 60, 36, 0.06), 0 12px 24px -12px rgba(22, 60, 36, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--mist);
+  color: var(--forest);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.1;
+  margin: 0 0 0.5em;
+  color: var(--forest);
+  letter-spacing: -0.01em;
+}
+
+h1 { font-size: clamp(2.4rem, 4.6vw, 4.2rem); font-weight: 500; }
+h2 { font-size: clamp(1.9rem, 3vw, 2.6rem); }
+h3 { font-size: clamp(1.2rem, 1.6vw, 1.5rem); }
+
+p {
+  margin: 0 0 1em;
+  color: var(--forest-70);
+}
+
+a {
+  color: var(--pulse-dark);
+  text-decoration: none;
+}
+
+img { max-width: 100%; display: block; }
+
+ul { margin: 0; padding: 0; list-style: none; }
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Consistent, visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pulse-dark);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pulse);
+  box-shadow: 0 0 0 4px rgba(47, 158, 82, 0.18);
+}
+
+.shell {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.section {
+  padding: 96px 0;
+}
+
+@media (max-width: 720px) {
+  .section { padding: 64px 0; }
+  .shell { padding: 0 20px; }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn:active { transform: translateY(1px); }
+
+.btn-primary {
+  background: var(--forest);
+  color: var(--white);
+}
+.btn-primary:hover { background: var(--pulse-dark); }
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--forest);
+  color: var(--forest);
+}
+.btn-outline:hover { background: var(--pale); }
+
+.btn-ghost {
+  background: var(--pale);
+  color: var(--forest);
+}
+.btn-ghost:hover { background: var(--pale-2); }
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--pale-2);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pulse-dark);
+  background: var(--pale);
+  padding: 5px 10px;
+  border-radius: 999px;
+}
